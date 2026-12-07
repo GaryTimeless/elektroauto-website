@@ -299,10 +299,10 @@ const vehicleCatalog = {
       "timeNote": "",
       "description": "Komfortorientiertes SUV-Coupé mit Panoramadach und 360°-Kamera. Mehr Kofferraum als der Seal.",
       "leasing": {
-        "monthly": 652.07,
-        "delivery": 1059,
-        "date": "05.12.2026",
-        "source": "https://www.preiswert-leasen.de/angebot/byd-sealion-7-aeb44300-5be2-4018-a0d5-1ee20570d800?km=25000&laufzeit=48"
+        "monthly": 602.64,
+        "delivery": 1290,
+        "date": "07.12.2026",
+        "source": "https://www.preiswert-leasen.de/angebot/byd-sealion-7-f32153c0-f469-46ed-9b80-f80aff5d5c40?km=25000&laufzeit=48"
       },
       "source": "https://www.byd.com/de/angebot-2026/sealion-7"
     },
