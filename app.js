@@ -11,6 +11,7 @@ const empty = document.getElementById("empty");
 const collator = new Intl.Collator("de", { numeric: true });
 const number = new Intl.NumberFormat("de-DE");
 const meters = new Intl.NumberFormat("de-DE", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const leasingTerm = 48;
 const file = (vehicle) => `assets/${vehicle.key}.webp`;
 let sort = "price";
 let direction = 1;
@@ -39,9 +40,14 @@ function valueLabel(value, unit, format = number) {
   return value == null ? "–" : `${format.format(value)} ${unit}`;
 }
 
+function effectiveLeasingRate(offer) {
+  return offer ? offer.monthly + offer.delivery / leasingTerm : null;
+}
+
 function stats(vehicle) {
   return [
     ["Barpreis", valueLabel(vehicle.price, "€")],
+    ["Leasing effektiv", valueLabel(effectiveLeasingRate(vehicle.leasing), "€/Monat", meters), "", vehicle.leasing],
     ["Akku", valueLabel(vehicle.battery, "kWh"), vehicle.batteryBasis],
     ["DC max.", valueLabel(vehicle.charge, "kW")],
     ["10–80 %", valueLabel(vehicle.time, "min"), vehicle.timeNote],
@@ -60,9 +66,14 @@ function openDetails(vehicle) {
     : `Modellfoto: ${vehicle.name}`;
   document.getElementById("detail-title").textContent = vehicle.name;
   document.getElementById("detail-description").textContent = vehicle.description;
-  document.getElementById("detail-specs").replaceChildren(...stats(vehicle).map(([label, value, note]) => {
+  document.getElementById("detail-specs").replaceChildren(...stats(vehicle).map(([label, value, note, offer]) => {
     const group = make("div");
-    group.append(make("dt", label), make("dd", note ? `${value} · ${note}` : value));
+    const detail = make("dd", note ? `${value} · ${note}` : value);
+    if (offer) {
+      detail.append(make("small",
+        ` · ${valueLabel(offer.monthly, "€/Monat", meters)} Rate + ${valueLabel(offer.delivery, "€")} Überführung · Stand ${offer.date}`));
+    }
+    group.append(make("dt", label), detail);
     return group;
   }));
   document.getElementById("detail-links").replaceChildren(
@@ -71,6 +82,9 @@ function openDetails(vehicle) {
     external("Datenquelle", vehicle.source),
     external("Bildquelle", model.photo),
   );
+  if (vehicle.leasing) {
+    document.getElementById("detail-links").append(external("Leasingangebot", vehicle.leasing.source));
+  }
   const credit = document.getElementById("photo-credit");
   credit.hidden = !model.photoCredit;
   credit.replaceChildren();
@@ -108,8 +122,15 @@ function createRow(vehicle) {
   heading.append(details);
   row.append(heading);
 
-  for (const [, value, note] of stats(vehicle)) {
-    const cell = make("td", value);
+  for (const [, value, note, offer] of stats(vehicle)) {
+    const cell = make("td");
+    if (offer) {
+      const link = external(value, offer.source, `Leasingangebot für ${vehicle.name}: ${value}`);
+      link.classList.add("leasing-link");
+      cell.append(link, make("small", `Stand ${offer.date}`));
+    } else {
+      cell.textContent = value;
+    }
     if (note) cell.append(make("small", note));
     row.append(cell);
   }
@@ -124,8 +145,8 @@ function createRow(vehicle) {
 }
 
 function compare(first, second) {
-  const a = first[sort];
-  const b = second[sort];
+  const a = sort === "leasing" ? effectiveLeasingRate(first.leasing) : first[sort];
+  const b = sort === "leasing" ? effectiveLeasingRate(second.leasing) : second[sort];
   if (a == null || b == null) return Number(a == null) - Number(b == null);
   const delta = sort === "name" ? collator.compare(a, b) : a - b;
   return delta * direction || first.id - second.id;

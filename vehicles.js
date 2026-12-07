@@ -178,6 +178,12 @@ const vehicleCatalog = {
       "time": 29,
       "timeNote": "",
       "description": "Großer Kofferraum. Preis ohne Infotainment-Paket. Ausstattung hängt vom verfügbaren Lagerfahrzeug ab.",
+      "leasing": {
+        "monthly": 600.95,
+        "delivery": 1490,
+        "date": "07.12.2026",
+        "source": "https://www.preiswert-leasen.de/angebot/volkswagen-id-4-fbc602ac-16d3-4a36-bba5-852ba03d42c4?km=25000&laufzeit=48"
+      },
       "source": "https://www.volkswagen.de/de/konfigurator.html/__app/id-41.app"
     },
     {
@@ -196,6 +202,12 @@ const vehicleCatalog = {
       "time": 29,
       "timeNote": "",
       "description": "Navi, Rückfahrkamera sowie Sitz- und Lenkradheizung in Serie. Wärmepumpe 1.110 € extra.",
+      "leasing": {
+        "monthly": 529,
+        "delivery": 1095,
+        "date": "07.12.2026",
+        "source": "https://www.preiswert-leasen.de/angebot/skoda-elroq-9a60eddb-d4a3-4235-826a-ca1c90addf65?km=25000&laufzeit=48"
+      },
       "source": "https://www.skoda-auto.de/_doc/0bba92d6-fb41-4dbe-b44b-cf4e0edd8848"
     },
     {
@@ -286,6 +298,12 @@ const vehicleCatalog = {
       "time": 32,
       "timeNote": "",
       "description": "Komfortorientiertes SUV-Coupé mit Panoramadach und 360°-Kamera. Mehr Kofferraum als der Seal.",
+      "leasing": {
+        "monthly": 652.07,
+        "delivery": 1059,
+        "date": "05.12.2026",
+        "source": "https://www.preiswert-leasen.de/angebot/byd-sealion-7-aeb44300-5be2-4018-a0d5-1ee20570d800?km=25000&laufzeit=48"
+      },
       "source": "https://www.byd.com/de/angebot-2026/sealion-7"
     },
     {

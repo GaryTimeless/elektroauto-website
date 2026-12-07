@@ -92,7 +92,7 @@ h2 { font-size: clamp(26px, 3vw, 36px); font-weight: 800; letter-spacing: -.055e
 #result-count { font: 400 11px var(--mono); color: var(--blue-ink); }
 .sort-hint { color: var(--muted); font-size: 12px; }
 .table-scroll { overflow-x: auto; }
-table { width: 100%; min-width: 900px; border-collapse: separate; border-spacing: 0; font-size: 13px; }
+table { width: 100%; min-width: 1020px; border-collapse: separate; border-spacing: 0; font-size: 13px; }
 th, td { padding: 11px 9px; text-align: left; vertical-align: middle; border-top: 1px solid var(--line); }
 th:first-child, td:first-child { padding-left: 18px; }
 th:last-child, td:last-child { padding-right: 18px; }
@@ -111,8 +111,8 @@ tbody td { font-family: var(--mono); font-variant-numeric: tabular-nums; white-s
 .model-heading small { font-size: 11px; font-weight: 550; }
 .row-links { font-family: Manrope, system-ui, sans-serif; font-size: 11px; font-weight: 750; }
 .row-links a + a { margin-left: 7px; }
-.row-links a { color: var(--blue-ink); }
-.row-links a:hover { text-decoration: underline; }
+.row-links a, .leasing-link { color: var(--blue-ink); }
+.row-links a:hover, .leasing-link:hover { text-decoration: underline; }
 .own-row { background: #edf2ff; }
 .own-row:hover { background: #e7eeff; }
 #mein-id4 { scroll-margin-top: 14px; }
